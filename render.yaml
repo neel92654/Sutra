@@ -1,0 +1,55 @@
+# Render Blueprint Specification for Sutra
+# Docs: https://render.com/docs/blueprint-spec
+# NOTE: No secret values are stored here. Supply sync: false variables in the Render dashboard.
+# Region: Singapore (closest Render region to India; backend + database co-located).
+
+databases:
+  - name: sutra-db
+    databaseName: sutra_demo
+    user: sutra_user
+    plan: free
+    region: singapore
+
+services:
+  # Backend API (FastAPI + SQLAlchemy + Groq AI Service)
+  - type: web
+    name: sutra-api
+    runtime: python
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sutra-db
+          property: connectionString
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: ENVIRONMENT
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "60"
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Kolkata
+
+  # Frontend Web App (React 19 + TypeScript + Vite)
+  - type: web
+    name: sutra-frontend
+    runtime: static
+    rootDir: .
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false

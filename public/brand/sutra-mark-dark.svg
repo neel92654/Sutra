@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Sutra App Icon — Dark Navy Background -->
+  <rect width="64" height="64" rx="14" fill="#123B52" />
+  <path
+    d="M48 16H26C19.925 16 15 20.925 15 27C15 30.04 16.23 32.79 18.22 34.78"
+    stroke="#FFFFFF"
+    stroke-width="6.8"
+    stroke-linecap="round"
+  />
+  <path d="M22 29.5L36.5 29.5" stroke="#FFFFFF" stroke-width="6.8" stroke-linecap="round" />
+  <path
+    d="M16 48H38C44.075 48 49 43.075 49 37C49 33.96 47.77 31.21 45.78 29.22"
+    stroke="#7FD4CF"
+    stroke-width="6.8"
+    stroke-linecap="round"
+  />
+  <path d="M27.5 34.5L42 34.5" stroke="#7FD4CF" stroke-width="6.8" stroke-linecap="round" />
+</svg>
