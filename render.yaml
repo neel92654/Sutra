@@ -41,7 +41,7 @@ services:
 
   # Frontend Web App (React 19 + TypeScript + Vite)
   - type: web
-    name: sutra-frontend
+    name: sutra-app
     runtime: static
     rootDir: .
     buildCommand: npm ci && npm run build

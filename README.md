@@ -74,12 +74,12 @@ cd backend
 1. Push this repository to a **private** GitHub repository named `Sutra`.
 2. Open [Render](https://dashboard.render.com/) and connect your GitHub account.
 3. Click **New → Blueprint**, select the `Sutra` repository, and choose `render.yaml`.
-4. Review the 3 resources (`sutra-db` PostgreSQL, `sutra-api` Python Web Service, `sutra-frontend` Static Site — `sutra-db` and `sutra-api` co-located in **Singapore**).
+4. Review the 3 resources (`sutra-db` PostgreSQL, `sutra-api` Python Web Service, `sutra-app` Static Site — `sutra-db` and `sutra-api` co-located in **Singapore**).
 5. Fill in the manual `sync: false` environment variables:
    - On **`sutra-api`**:
      - `GROQ_API_KEY`: Your key from https://console.groq.com/keys
-     - `ALLOWED_ORIGINS`: The public URL of `sutra-frontend` (e.g. `https://sutra-frontend.onrender.com`)
-   - On **`sutra-frontend`**:
+     - `ALLOWED_ORIGINS`: The public URL of `sutra-app` (e.g. `https://sutra-app.onrender.com`; during a transition from an older URL, include both comma-separated until the old site is retired)
+   - On **`sutra-app`**:
      - `VITE_API_BASE_URL`: The public URL of `sutra-api` (e.g. `https://sutra-api.onrender.com`)
    - (`DATABASE_URL` is automatically linked from `sutra-db`.)
 6. Confirm plans/pricing and deploy.
@@ -94,7 +94,7 @@ cd backend
 | `sutra-api` | `GROQ_MODEL` | No | Configurable Groq model (default `llama-3.3-70b-versatile`) |
 | `sutra-api` | `ALLOWED_ORIGINS` | No | Comma-separated allowed frontend origin(s) for CORS |
 | `sutra-api` | `ENVIRONMENT` | No | `development` or `production` |
-| `sutra-frontend` | `VITE_API_BASE_URL` | No (public) | Public URL of `sutra-api` |
+| `sutra-app` | `VITE_API_BASE_URL` | No (public) | Public URL of `sutra-api` |
 
 ## Security & Limitations
 
